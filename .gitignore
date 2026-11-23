@@ -1,0 +1,19 @@
+# IDE settings
+.idea/
+.vscode/
+*.iml
+
+# Secrets and local config (commit a .env.example with fake values instead)
+.env
+.env.*
+!.env.example
+
+# Build output
+/bin/
+*.exe
+*.test
+*.out
+coverage.*
+
+# macOS
+.DS_Store
