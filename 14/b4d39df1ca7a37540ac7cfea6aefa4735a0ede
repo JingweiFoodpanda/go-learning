@@ -1,0 +1,19 @@
+.gitignore
+  s_a5a4745b5e7a98::t_e749438e6db4e9 1-19
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "14b4d39df1ca7a37540ac7cfea6aefa4735a0ede",
+  "prompts": {},
+  "sessions": {
+    "s_a5a4745b5e7a98": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e75e00a6-e704-41cc-8f00-374372cb90f1",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Jingwei Wang <jingwei.wang@foodpanda.com>"
+    }
+  }
+}
