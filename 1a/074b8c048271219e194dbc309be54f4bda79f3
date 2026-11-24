@@ -1,0 +1,14 @@
+08-payroll-processor/main.go
+  h_4363556152994b 1-62
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "1a074b8c048271219e194dbc309be54f4bda79f3",
+  "prompts": {},
+  "humans": {
+    "h_4363556152994b": {
+      "author": "Jingwei Wang <jingwei.wang@foodpanda.com>"
+    }
+  }
+}
