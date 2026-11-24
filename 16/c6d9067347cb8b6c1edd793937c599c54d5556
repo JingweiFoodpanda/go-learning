@@ -1,0 +1,14 @@
+07-math-operation/main.go
+  h_4363556152994b 1-56
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "16c6d9067347cb8b6c1edd793937c599c54d5556",
+  "prompts": {},
+  "humans": {
+    "h_4363556152994b": {
+      "author": "Jingwei Wang <jingwei.wang@foodpanda.com>"
+    }
+  }
+}
