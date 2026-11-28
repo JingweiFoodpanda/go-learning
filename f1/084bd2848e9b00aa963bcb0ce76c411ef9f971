@@ -1,0 +1,16 @@
+12-goroutines/main.go
+  h_4363556152994b 1-33
+12-goroutines/concurrent-file-downloader/main.go
+  h_4363556152994b 1-131
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "f1084bd2848e9b00aa963bcb0ce76c411ef9f971",
+  "prompts": {},
+  "humans": {
+    "h_4363556152994b": {
+      "author": "Jingwei Wang <jingwei.wang@foodpanda.com>"
+    }
+  }
+}
