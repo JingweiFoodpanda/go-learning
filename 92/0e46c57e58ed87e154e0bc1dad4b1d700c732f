@@ -1,0 +1,24 @@
+.gitignore
+  h_4363556152994b 20-24
+15-database/repository/user.go
+  h_4363556152994b 1-73
+15-database/models/user.go
+  h_4363556152994b 1-12
+15-database/main.go
+  h_4363556152994b 1-123
+go.mod
+  h_4363556152994b 1-20
+go.sum
+  h_4363556152994b 1-52
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "920e46c57e58ed87e154e0bc1dad4b1d700c732f",
+  "prompts": {},
+  "humans": {
+    "h_4363556152994b": {
+      "author": "Jingwei Wang <jingwei.wang@foodpanda.com>"
+    }
+  }
+}
