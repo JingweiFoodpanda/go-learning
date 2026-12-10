@@ -30,7 +30,7 @@ CREATE TABLE IF NOT EXISTS user_events (
 `
 
 func main() {
-	dbName := "users_databse.db"
+	dbName := "users_database.db"
 
 	db, err := connectToDatabase(dbName)
 	if err != nil {

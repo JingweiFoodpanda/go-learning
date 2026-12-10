@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>LinkBoard — Home</title>
+    <style>
+        .page {
+            max-width: 800px;
+            margin: 24px auto;
+            padding: 0 16px;
+            font-family: system-ui, -apple-system, sans-serif;
+            color: #111827;
+        }
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+        .hero h1 {
+            margin: 0 0 6px;
+            font-size: 1.5rem;
+        }
+        .hero p {
+            margin: 0;
+            color: #4b5563;
+        }
+        .cta-link {
+            display: inline-block;
+            padding: 8px 14px;
+            background-color: #111827;
+            color: #ffffff;
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            white-space: nowrap;
+        }
+        .cta-link:hover {
+            background-color: #374151;
+        }
+        .filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+        .search-input {
+            flex: 1 1 220px;
+            padding: 8px 12px;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            font-family: inherit;
+            font-size: 0.9rem;
+            color: #111827;
+        }
+        .search-input:focus {
+            outline: none;
+            border-color: #111827;
+        }
+        .page-size-select {
+            padding: 8px 10px;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            background-color: #ffffff;
+            font-family: inherit;
+            font-size: 0.875rem;
+            color: #111827;
+        }
+        .filter-btn {
+            padding: 8px 14px;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            background-color: #ffffff;
+            color: #111827;
+            font-size: 0.875rem;
+            font-weight: 500;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        .filter-btn:hover {
+            background-color: #f9fafb;
+            border-color: #9ca3af;
+        }
+        .filter-btn.primary {
+            background-color: #111827;
+            color: #ffffff;
+            border-color: #111827;
+        }
+        .filter-btn.primary:hover {
+            background-color: #374151;
+        }
+        .post-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .post-card {
+            border: 1px solid #e5e7eb;
+            border-radius: 6px;
+            padding: 16px;
+            background-color: #ffffff;
+        }
+        .post-title {
+            display: inline-block;
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: #111827;
+            text-decoration: none;
+            margin-bottom: 6px;
+        }
+        .post-title:hover {
+            text-decoration: underline;
+        }
+        .post-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            font-size: 0.875rem;
+            color: #4b5563;
+        }
+        .post-meta a {
+            color: #111827;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .post-meta a:hover {
+            text-decoration: underline;
+        }
+        .feed-placeholder {
+            border: 1px dashed #d1d5db;
+            border-radius: 6px;
+            padding: 20px;
+            color: #4b5563;
+            background-color: #f9fafb;
+        }
+        .pagination {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 20px;
+        }
+        .page-info {
+            font-size: 0.875rem;
+            color: #4b5563;
+        }
+        .more-link {
+            display: inline-block;
+            padding: 8px 14px;
+            background-color: #ffffff;
+            color: #111827;
+            border: 1px solid #d1d5db;
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        .more-link:hover {
+            background-color: #f9fafb;
+            border-color: #9ca3af;
+        }
+        .vote-form {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            margin: 0;
+        }
+        .vote-btn {
+            background: #f3f4f6;
+            color: #111827;
+            border: 1px solid #d1d5db;
+            border-radius: 4px;
+            padding: 1px 6px;
+            font-size: 0.75rem;
+            line-height: 1.4;
+            cursor: pointer;
+        }
+        .vote-btn:hover {
+            background: #e5e7eb;
+        }
+    </style>
+</head>
+<body>
+{{template "header" .}}
+<main class="page">
+    <div class="hero">
+        <div>
+            <h1>Latest Links</h1>
+            <p>Discover and share interesting articles, tools, and discussions.</p>
+        </div>
+        {{if .IsAuthenticated}}
+            <a href="/submit" class="cta-link">+ Submit Link</a>
+        {{else}}
+            <a href="/login" class="cta-link">Log in to Submit</a>
+        {{end}}
+    </div>
+
+    <form action="/" method="get" class="filter-bar">
+        <input type="text" name="q" value="{{.Filter.Query}}" placeholder="Search posts..." class="search-input">
+        <select name="page_size" class="page-size-select" aria-label="Posts per page">
+            <option value="5" {{if eq .Filter.PageSize 5}}selected{{end}}>5 per page</option>
+            <option value="10" {{if or (eq .Filter.PageSize 10) (eq .Filter.PageSize 0)}}selected{{end}}>10 per page</option>
+            <option value="20" {{if eq .Filter.PageSize 20}}selected{{end}}>20 per page</option>
+        </select>
+        {{if eq .Filter.OrderBy "popular"}}
+            <input type="hidden" name="order_by" value="popular">
+        {{end}}
+        <button type="submit" class="filter-btn primary">Search</button>
+        {{if eq .Filter.OrderBy "popular"}}
+            <a href="/?q={{.Filter.Query}}&page_size={{.Filter.PageSize}}" class="filter-btn primary">Popular</a>
+        {{else}}
+            <a href="/?q={{.Filter.Query}}&page_size={{.Filter.PageSize}}&order_by=popular" class="filter-btn">Popular</a>
+        {{end}}
+    </form>
+
+    {{if .Posts}}
+        <div class="post-list">
+            {{range .Posts}}
+                <article class="post-card">
+                    <a href="{{.URL}}" target="_blank" rel="noopener noreferrer" class="post-title">{{.Title}}</a>
+                    <div class="post-meta">
+                        <form action="/posts/{{.ID}}/vote" method="post" class="vote-form">
+                            <button type="submit" class="vote-btn" aria-label="Upvote {{.Title}}">▲</button>
+                            <span>{{.VoteCount}} votes</span>
+                        </form>
+                        <span>•</span>
+                        <span>by {{.UserName}}</span>
+                        <span>•</span>
+                        <time datetime="{{.CreatedAt.Format "2006-01-02T15:04:05Z07:00"}}">{{.CreatedAt.Format "Jan 2, 2006 15:04"}}</time>
+                        <span>•</span>
+                        <a href="/posts/{{.ID}}">{{.CommentCount}} comments</a>
+                    </div>
+                </article>
+            {{end}}
+        </div>
+
+        {{if gt .Metadata.TotalRecords .Metadata.PageSize}}
+            <div class="pagination">
+                {{if gt .Metadata.PreviousPage 0}}
+                    <a href="/?page={{.Metadata.PreviousPage}}&page_size={{.Filter.PageSize}}&q={{.Filter.Query}}&order_by={{.Filter.OrderBy}}" class="more-link">Prev</a>
+                {{end}}
+
+                <span class="page-info">Page {{.Metadata.CurrentPage}} of {{.Metadata.LastPage}}</span>
+
+                {{if gt .Metadata.NextPage 0}}
+                    <a href="/?page={{.Metadata.NextPage}}&page_size={{.Filter.PageSize}}&q={{.Filter.Query}}&order_by={{.Filter.OrderBy}}" class="more-link">Next</a>
+                {{end}}
+            </div>
+        {{end}}
+    {{else}}
+        <div class="feed-placeholder">
+            <p style="margin: 0;">No matching links found.</p>
+        </div>
+    {{end}}
+</main>
+</body>
+</html>

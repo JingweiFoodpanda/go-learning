@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{.Post.Title}} — LinkBoard</title>
+    <style>
+        .page {
+            max-width: 800px;
+            margin: 24px auto;
+            padding: 0 16px;
+            font-family: system-ui, -apple-system, sans-serif;
+            color: #111827;
+        }
+        .back-link {
+            display: inline-block;
+            margin-bottom: 16px;
+            font-size: 0.875rem;
+            color: #4b5563;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .back-link:hover {
+            color: #111827;
+            text-decoration: underline;
+        }
+        .post-card {
+            border: 1px solid #e5e7eb;
+            border-radius: 6px;
+            padding: 16px;
+            background-color: #ffffff;
+            margin-bottom: 20px;
+        }
+        .post-title {
+            display: inline-block;
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: #111827;
+            text-decoration: none;
+            margin-bottom: 8px;
+        }
+        .post-title:hover {
+            text-decoration: underline;
+        }
+        .post-meta {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.875rem;
+            color: #4b5563;
+        }
+        .post-meta a {
+            color: #111827;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .post-meta a:hover {
+            text-decoration: underline;
+        }
+        .vote-form {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            margin: 0;
+        }
+        .vote-btn {
+            background: #f3f4f6;
+            color: #111827;
+            border: 1px solid #d1d5db;
+            border-radius: 4px;
+            padding: 1px 6px;
+            font-size: 0.75rem;
+            line-height: 1.4;
+            cursor: pointer;
+        }
+        .vote-btn:hover {
+            background: #e5e7eb;
+        }
+        .section-heading {
+            margin: 0 0 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #111827;
+        }
+        .comment-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        .comment-item {
+            border: 1px solid #e5e7eb;
+            border-radius: 6px;
+            padding: 12px 16px;
+            background-color: #ffffff;
+        }
+        .comment-body {
+            margin: 0 0 6px;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            color: #111827;
+            white-space: pre-line;
+        }
+        .comment-meta {
+            font-size: 0.8rem;
+            color: #6b7280;
+        }
+        .empty-comments {
+            border: 1px dashed #d1d5db;
+            border-radius: 6px;
+            padding: 16px;
+            color: #4b5563;
+            background-color: #f9fafb;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+        }
+        .comment-form-card {
+            border: 1px solid #e5e7eb;
+            border-radius: 6px;
+            padding: 16px;
+            background-color: #ffffff;
+        }
+        .comment-form label {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: #111827;
+        }
+        .comment-form textarea {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 10px 12px;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            font-family: inherit;
+            font-size: 0.925rem;
+            color: #111827;
+            resize: vertical;
+            min-height: 84px;
+            margin-bottom: 12px;
+        }
+        .comment-form textarea:focus {
+            outline: none;
+            border-color: #111827;
+        }
+        .submit-btn {
+            display: inline-block;
+            padding: 8px 16px;
+            background-color: #111827;
+            color: #ffffff;
+            border: none;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+        }
+        .submit-btn:hover {
+            background-color: #374151;
+        }
+        .login-prompt {
+            border: 1px dashed #d1d5db;
+            border-radius: 6px;
+            padding: 16px;
+            background-color: #f9fafb;
+            font-size: 0.9rem;
+            color: #4b5563;
+        }
+        .login-prompt a {
+            color: #111827;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+{{template "header" .}}
+<main class="page">
+    <a href="/" class="back-link">← Back to feed</a>
+
+    <article class="post-card">
+        <a href="{{.Post.URL}}" target="_blank" rel="noopener noreferrer" class="post-title">{{.Post.Title}}</a>
+        <div class="post-meta">
+            <form action="/posts/{{.Post.ID}}/vote" method="post" class="vote-form">
+                <button type="submit" class="vote-btn" aria-label="Upvote {{.Post.Title}}">▲</button>
+                <span>{{.Post.VoteCount}} votes</span>
+            </form>
+            <span>•</span>
+            <span>by {{.Post.UserName}}</span>
+            <span>•</span>
+            <time datetime="{{.Post.CreatedAt.Format "2006-01-02T15:04:05Z07:00"}}">{{.Post.CreatedAt.Format "Jan 2, 2006 15:04"}}</time>
+            <span>•</span>
+            <span>{{.Post.CommentCount}} comments</span>
+        </div>
+    </article>
+
+    <h2 class="section-heading">Comments</h2>
+
+    {{if .Comments}}
+        <div class="comment-list">
+            {{range .Comments}}
+                <div class="comment-item">
+                    <p class="comment-body">{{.Body}}</p>
+                    <div class="comment-meta">
+                        <span>by {{.UserName}}</span>
+                        <span>•</span>
+                        <time datetime="{{.CreatedAt.Format "2006-01-02T15:04:05Z07:00"}}">{{.CreatedAt.Format "Jan 2, 2006 15:04"}}</time>
+                    </div>
+                </div>
+            {{end}}
+        </div>
+    {{else}}
+        <div class="empty-comments">No comments yet. Start the discussion below.</div>
+    {{end}}
+
+    {{if .IsAuthenticated}}
+        <div class="comment-form-card">
+            <form action="/posts/{{.Post.ID}}/comments" method="post" class="comment-form">
+                <label for="comment">Add a comment</label>
+                <textarea name="comment" id="comment" rows="3" placeholder="Share your thoughts..." required></textarea>
+                <button type="submit" class="submit-btn">Post Comment</button>
+            </form>
+        </div>
+    {{else}}
+        <div class="login-prompt">
+            <a href="/login">Log in</a> to join the conversation and post a comment.
+        </div>
+    {{end}}
+</main>
+</body>
+</html>

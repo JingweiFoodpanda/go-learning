@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login — LinkBoard</title>
+    <style>
+        .page {
+            max-width: 800px;
+            margin: 24px auto;
+            padding: 0 16px;
+            font-family: system-ui, -apple-system, sans-serif;
+            color: #111827;
+        }
+        .back-link {
+            display: inline-block;
+            margin-bottom: 16px;
+            font-size: 0.875rem;
+            color: #4b5563;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .back-link:hover {
+            color: #111827;
+            text-decoration: underline;
+        }
+        .auth-card {
+            max-width: 440px;
+            margin: 0 auto;
+            border: 1px solid #e5e7eb;
+            border-radius: 6px;
+            padding: 24px;
+            background-color: #ffffff;
+        }
+        .auth-title {
+            margin: 0 0 16px;
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #111827;
+        }
+        .field-group {
+            margin-bottom: 14px;
+        }
+        .field-group label {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: #111827;
+        }
+        .field-group input {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 9px 12px;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            font-family: inherit;
+            font-size: 0.925rem;
+            color: #111827;
+        }
+        .field-group input:focus {
+            outline: none;
+            border-color: #111827;
+        }
+        .error {
+            color: #b91c1c;
+            background-color: #fef2f2;
+            font-size: 0.85rem;
+            font-weight: 500;
+            border-left: 3px solid #b91c1c;
+            border-radius: 0 4px 4px 0;
+            padding: 6px 10px;
+            margin: 6px 0 10px;
+        }
+        .submit-btn {
+            width: 100%;
+            padding: 9px 16px;
+            background-color: #111827;
+            color: #ffffff;
+            border: none;
+            border-radius: 6px;
+            font-size: 0.925rem;
+            font-weight: 500;
+            cursor: pointer;
+            margin-top: 4px;
+        }
+        .submit-btn:hover {
+            background-color: #374151;
+        }
+        .auth-footer {
+            margin: 16px 0 0;
+            padding-top: 14px;
+            border-top: 1px solid #e5e7eb;
+            font-size: 0.875rem;
+            color: #4b5563;
+            text-align: center;
+        }
+        .auth-footer a {
+            color: #111827;
+            font-weight: 500;
+            text-decoration: none;
+        }
+        .auth-footer a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+{{template "header" .}}
+<main class="page">
+    <a href="/" class="back-link">← Back to feed</a>
+
+    <div class="auth-card">
+        <h2 class="auth-title">Login</h2>
+
+        {{with .Form.Errors.Get "generic"}}
+            <div class="error">⚠️ {{.}}</div>
+        {{end}}
+
+        <form action="/login" method="post" autocomplete="off" novalidate>
+            <div class="field-group">
+                <label for="email">Email address</label>
+                <input type="text" id="email" name="email" value='{{.Form.Get "email"}}'>
+                {{with .Form.Errors.Get "email"}}
+                    <div class="error">⚠️ {{.}}</div>
+                {{end}}
+            </div>
+
+            <div class="field-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password">
+                {{with .Form.Errors.Get "password"}}
+                    <div class="error">⚠️ {{.}}</div>
+                {{end}}
+            </div>
+
+            <button type="submit" class="submit-btn">Login</button>
+        </form>
+
+        <p class="auth-footer">
+            Don't have an account? <a href="/register">Register here</a>
+        </p>
+    </div>
+</main>
+</body>
+</html>

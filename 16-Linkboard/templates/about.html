@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>About — LinkBoard</title>
+    <style>
+        .page {
+            max-width: 800px;
+            margin: 24px auto;
+            padding: 0 16px;
+            font-family: system-ui, -apple-system, sans-serif;
+            color: #111827;
+        }
+        .back-link {
+            display: inline-block;
+            margin-bottom: 16px;
+            font-size: 0.875rem;
+            color: #4b5563;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .back-link:hover {
+            color: #111827;
+            text-decoration: underline;
+        }
+        .about-card {
+            border: 1px solid #e5e7eb;
+            border-radius: 6px;
+            padding: 20px;
+            background-color: #ffffff;
+            margin-bottom: 20px;
+        }
+        .about-title {
+            margin: 0 0 8px;
+            font-size: 1.35rem;
+            font-weight: 600;
+            color: #111827;
+        }
+        .about-lead {
+            margin: 0;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: #4b5563;
+        }
+        .section-card {
+            border: 1px solid #e5e7eb;
+            border-radius: 6px;
+            padding: 16px 20px;
+            background-color: #ffffff;
+            margin-bottom: 16px;
+        }
+        .section-heading {
+            margin: 0 0 10px;
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: #111827;
+        }
+        .feature-list {
+            margin: 0;
+            padding-left: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            font-size: 0.925rem;
+            line-height: 1.5;
+            color: #374151;
+        }
+        .feature-list strong {
+            color: #111827;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+{{template "header" .}}
+<main class="page">
+    <a href="/" class="back-link">← Back to feed</a>
+
+    <section class="about-card">
+        <h1 class="about-title">About LinkBoard</h1>
+        <p class="about-lead">LinkBoard is a community link-sharing and discussion app built to practice Go backend development.</p>
+    </section>
+
+    <section class="section-card">
+        <h2 class="section-heading">Core Features</h2>
+        <ul class="feature-list">
+            <li>Link posting and voting</li>
+            <li>Threaded comments</li>
+            <li>User accounts and authentication</li>
+        </ul>
+    </section>
+
+    <section class="section-card">
+        <h2 class="section-heading">Technology Stack</h2>
+        <ul class="feature-list">
+            <li><strong>Backend:</strong> Go standard library (with Go 1.22+ <code>http.ServeMux</code> routing)</li>
+            <li><strong>Database:</strong> SQLite (<code>database/sql</code>)</li>
+            <li><strong>Templates:</strong> Go <code>html/template</code></li>
+            <li><strong>Sessions &amp; Auth:</strong> Session-based flash messages and user authentication</li>
+        </ul>
+    </section>
+</main>
+</body>
+</html>
